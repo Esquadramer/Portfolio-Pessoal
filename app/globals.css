@@ -2,51 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 210 95% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 150 75% 50%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 210 95% 65%;
-    --radius: 0.5rem;
-  }
+    /* Base escura confortável (azulada, não preto puro) */
+    --background: 230 18% 7%;          /* #0e1016 aprox */
+    --foreground: 40 20% 92%;          /* off-white quente */
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 210 95% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 150 75% 50%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    /* Superfícies em camadas */
+    --card: 230 16% 10%;               /* #14161e */
+    --card-foreground: 40 20% 92%;
+    --popover: 230 16% 10%;
+    --popover-foreground: 40 20% 92%;
+
+    /* Cor primária: âmbar quente (confortável no escuro) */
+    --primary: 38 92% 58%;             /* #f5b544 */
+    --primary-foreground: 230 20% 8%;
+
+    /* Secundária: menta suave */
+    --secondary: 160 60% 60%;          /* #7ee0c0 */
+    --secondary-foreground: 230 20% 8%;
+
+    --muted: 230 14% 16%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 230 14% 18%;
+    --accent-foreground: 40 20% 92%;
+
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 210 95% 65%;
+
+    --border: 230 14% 20%;
+    --input: 230 14% 20%;
+    --ring: 38 92% 58%;
+
+    --radius: 0.75rem;                 /* cantos um pouco mais suaves */
   }
+}
+
+@layer base {
+  p, li, span:not(.font-pixel) {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid hsl(38 92% 58% / 0.6);
+    outline-offset: 2px;
+  }
+}
+
+body, .surface, header {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 @layer base {
@@ -55,20 +66,56 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Textura ambiente: gradiente radial sutil + grão */
+    background-image:
+      radial-gradient(1200px 600px at 15% -10%, hsl(38 92% 58% / 0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, hsl(160 60% 60% / 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Seleção de texto com a cor da marca */
+  ::selection {
+    background: hsl(38 92% 58% / 0.35);
+    color: hsl(40 20% 96%);
   }
 }
+
+/* Scrollbar discreta */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(230 14% 22%);
+  border-radius: 999px;
+  border: 2px solid hsl(230 18% 7%);
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(38 92% 58% / 0.5); }
 
 @keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Utilitário: card de superfície elevada */
+@layer components {
+  .surface {
+    @apply rounded-xl border border-border/70 bg-card/70 backdrop-blur-sm;
+    box-shadow:
+      0 1px 0 0 hsl(40 20% 92% / 0.04) inset,
+      0 20px 40px -20px hsl(0 0% 0% / 0.6);
   }
-  50% {
-    opacity: 0.5;
+  .surface-hover {
+    @apply transition-all duration-300;
+  }
+  .surface-hover:hover {
+    border-color: hsl(38 92% 58% / 0.4);
+    box-shadow:
+      0 1px 0 0 hsl(40 20% 92% / 0.06) inset,
+      0 0 0 1px hsl(38 92% 58% / 0.15),
+      0 24px 48px -24px hsl(38 92% 58% / 0.25);
+  }
+  /* "Eyebrow" — pequeno rótulo acima de títulos */
+  .eyebrow {
+    @apply font-pixel text-xs uppercase tracking-[0.25em] text-primary/80;
   }
 }
-
-.animate-pulse-slow {
-  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
