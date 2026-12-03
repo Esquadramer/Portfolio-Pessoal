@@ -109,6 +109,32 @@ const projects: Project[] = [
     href: "https://temporizadores-phi.vercel.app/",
     image: "/images/11.gif",
   },
+  {
+    id: '12',
+    label: "Prático Gesto",
+    modalTitle: "Faça um Gesto e aconteça algo",
+    modalMessage: "Esse aplicativo vai fazer com que um sinal de mãos reconheça um comando, programado totalmente em Python nesse aplicativo você vai poder registrando com um endereço e especificando se é (PASTA), (URL) ou (APP).",
+    href: "",
+    image: "/images/12.gif",
+    video: "/videos/(Prático Gestos).mp4",
+  },
+  {
+    id: '13',
+    label: "JWTerritórios",
+    modalTitle: "Controle e Administração de Territórios",
+    modalMessage: "Criado SOMENTE em (JAVA) esse APP é especificamente para a atribuição e controle de Territórios, sabendo qual está em (ANDAMENTO ou FINALIZADO) mostrando datas de quando foi entregue e quando terminou, mandando assim para o final da lista os que vai sendo Finalizados.",
+    href: "",
+    image: "/images/13.gif",
+    video: "/videos/(JWTerritórios).mp4",
+  },
+  {
+    id: '14',
+    label: "Games Info",
+    modalTitle: "Está perdido no Game?",
+    modalMessage: "Esse site é focado em transmitir informações sobre os jogos de dificuldade, sendo Dicas/Segredos/Truques e etc",
+    href: "https://jantar-omega.vercel.app",
+    image: "/images/14.gif",
+  },
 ];
 
 export function ProjectsSection() {
